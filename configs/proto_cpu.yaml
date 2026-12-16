@@ -1,0 +1,26 @@
+# Laptop prototyping (CPU / Apple MPS), ~20 subjects. A few minutes per run.
+data:
+  processed_dir: data/processed
+  max_windows_per_subject: 400
+window:
+  patch_len: 60          # 60 x 5 s = 5-min tokens
+  ctx_patches: 96        # 8 h context
+  gap_patches: 0
+  tgt_patches: 24        # predict next 2 h
+  stride_patches: 6
+  time_features: true
+model:
+  d_model: 64
+  depth: 2
+  n_heads: 4
+  pred_d_model: 48
+  pred_depth: 1
+train:
+  steps: 500
+  batch_size: 32
+  lr: 5.0e-4
+  warmup: 50
+  val_every: 100
+log:
+  out_dir: runs/proto
+  log_every: 10
