@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hbn-jepa"
+version = "0.1.0"
+description = "Time-series JEPA on raw wrist actigraphy (Healthy Brain Network)"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24", "pandas>=2.0", "pyarrow>=14", "pyyaml", "torch>=2.2",
+  "matplotlib>=3.7", "scikit-learn>=1.3", "tensorboard",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab", "ipywidgets>=8"]
+cloud = ["modal>=1.0", "wandb"]
+gt3x = ["pygt3x"]
+dev = ["pytest"]
+
+[project.scripts]
+hbn-download = "hbn_jepa.download:main"
+hbn-preprocess = "hbn_jepa.preprocess:main"
+hbn-train = "hbn_jepa.train:main"
+hbn-probe = "hbn_jepa.probe:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
